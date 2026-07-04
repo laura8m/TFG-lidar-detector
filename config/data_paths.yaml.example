@@ -1,0 +1,10 @@
+# Rutas a los datos. Copiar como data_paths.yaml y ajustar.
+# También se pueden configurar con variables de entorno:
+#   export KITTI_DATA_ROOT=/ruta/a/datos/kitti
+#   export GOOSE_DATA_ROOT=/ruta/a/datos/goose
+
+# SemanticKITTI (debe contener data_odometry_velodyne/ y data_odometry_labels/)
+kitti_data_root: ../
+
+# GOOSE (debe contener goose_3d_val/)
+# goose_data_root: /path/to/goose_dataset

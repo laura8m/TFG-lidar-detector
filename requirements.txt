@@ -1,0 +1,23 @@
+# Pipeline principal
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.2
+PyYAML>=6.0
+tqdm>=4.0
+
+# IoU 3D exacta (optional, fallback a AABB si no instalado)
+shapely>=2.0
+
+# pypatchworkpp — compilar desde fuente:
+#   git clone https://github.com/url-kaist/patchwork-plusplus
+#   cd patchwork-plusplus && pip install .
+
+# pybind11 — solo para compilar módulos C++ acelerados (opcional):
+#   pip install pybind11
+
+# ROS 2 (opcional, solo para visualización en RViz):
+#   rclpy, sensor_msgs, visualization_msgs, geometry_msgs, std_msgs
+
+# KITTI-360 loader (opcional, solo para test_kitti360_recall_iou3d):
+#   git clone https://github.com/autonomousvision/kitti360Scripts.git
+#   pip install scikit-image  (dependencia de kitti360scripts)

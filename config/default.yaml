@@ -1,0 +1,47 @@
+# Parámetros compartidos entre todos los perfiles
+# Se cargan primero; el perfil específico (kitti.yaml, goose.yaml) sobreescribe
+
+# Patchwork++ (defaults C++ oficiales)
+num_zones: 4
+num_rings_each_zone: [2, 4, 4, 4]
+num_sectors_each_zone: [16, 32, 54, 32]
+num_iter: 3
+num_lpr: 20
+num_min_pts: 10
+th_dist: 0.125
+uprightness_thr: 0.707
+
+# Wall Rejection — optimizado grid search (SemanticKITTI val seq 08, con curb=3)
+enable_hybrid_wall_rejection: true
+wall_rejection_slope: 1.0
+wall_height_diff_threshold: 0.15
+wall_kdtree_radius: 0.2
+wall_min_neighbors: 5
+
+# Curb Detection — defaults (desactivado)
+# Optimizados por grid search en SemanticKITTI train (00-07, 09-10):
+#  - (hmin, hmax) = (0.03, 0.15): captura desde vados peatonales hasta bordillos estándar.
+#  - normal_angle_max = 65°: un umbral más restrictivo perdía bordillos oblicuos.
+enable_curb_detection: false
+curb_height_min: 0.03
+curb_height_max: 0.15
+curb_min_consecutive: 2
+curb_ring_gap: 3
+curb_normal_k: 10
+curb_normal_angle_max: 65.0
+
+# Clustering — componentes conexos voxelizados (C++) o DBSCAN (Python fallback)
+enable_cluster_filtering: true
+cluster_voxel_size: 0.45    # Tamaño del vóxel del cluster (m, path C++).
+                            # Compromiso entre calidad (IoU 3D) y latencia: un vóxel
+                            # mayor reduce el coste pero fusiona obstáculos cercanos.
+cluster_eps: 0.78           # DBSCAN epsilon (path Python fallback).
+                            # Equivalencia con componentes conexos voxelizados:
+                            #   cluster_eps = sqrt(3) * cluster_voxel_size = sqrt(3) * 0.45 ≈ 0.78
+cluster_min_samples: 8      # DBSCAN min_samples (path Python fallback)
+cluster_min_pts: 10         # Tamaño mínimo de cluster válido (común a ambos paths)
+cluster_max_range: 50.0     # Rango máximo de clustering (m). Puntos lejanos se mantienen
+                            # como obstáculo pero no entran al clustering para evitar
+                            # fragmentación por baja densidad del sensor a >50m
+
+verbose: false

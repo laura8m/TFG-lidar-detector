@@ -1,0 +1,149 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Value: true
+
+    # ================================================================
+    # VISTAS POR ETAPA — recomendadas para captura individual
+    # ================================================================
+
+    # 1) Patchwork RAW antes de WR — verde=suelo, rojo=no-suelo
+    - Class: rviz_default_plugins/PointCloud2
+      Name: "1. Patchwork RAW (verde+rojo)"
+      Enabled: true
+      Topic:
+        Value: /raw_patchwork_cloud
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+      Size (Pixels): 2
+      Size (m): 0.03
+      Style: Points
+      Use Fixed Frame: true
+      Use rainbow: false
+      Color Transformer: RGB8
+
+    # Ground (suelo) — debajo de Patchwork, para inspeccionar solo el suelo
+    - Class: rviz_default_plugins/PointCloud2
+      Name: "Ground"
+      Enabled: false
+      Topic:
+        Value: /ground_cloud
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+      Size (Pixels): 2
+      Size (m): 0.03
+      Style: Points
+      Use Fixed Frame: true
+      Use rainbow: false
+      Color Transformer: RGB8
+
+    # 2) Paredes rescatadas por WR — amarillo (overlay sobre la anterior)
+    - Class: rviz_default_plugins/PointCloud2
+      Name: "2. WR rescued (amarillo)"
+      Enabled: true
+      Topic:
+        Value: /wr_recovered_cloud
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+      Size (Pixels): 4
+      Size (m): 0.06
+      Style: Points
+      Use Fixed Frame: true
+      Use rainbow: false
+      Color Transformer: RGB8
+
+    # 3) Bordillos detectados Stage 2 — solo cyan
+    - Class: rviz_default_plugins/PointCloud2
+      Name: "3. Curb only (cyan)"
+      Enabled: true
+      Topic:
+        Value: /curb_only_cloud
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+      Size (Pixels): 5
+      Size (m): 0.08
+      Style: Points
+      Use Fixed Frame: true
+      Use rainbow: false
+      Color Transformer: RGB8
+
+    # 4) Clusters Stage 3 — cada cluster un color
+    - Class: rviz_default_plugins/PointCloud2
+      Name: "4. Clusters only (multicolor)"
+      Enabled: true
+      Topic:
+        Value: /clusters_only_cloud
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+      Size (Pixels): 3
+      Size (m): 0.05
+      Style: Points
+      Use Fixed Frame: true
+      Use rainbow: false
+      Color Transformer: RGB8
+
+    # 5) OBBs Stage 4
+    - Class: rviz_default_plugins/MarkerArray
+      Name: "5. OBB Boxes"
+      Enabled: true
+      Namespaces:
+        obb: true
+        dead_zone: false
+      Topic:
+        Value: /obb_markers
+        Depth: 100
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+      Value: true
+
+    # ================================================================
+    # Ground truth semántico (deshabilitado por defecto, para validación)
+    # ================================================================
+
+    - Class: rviz_default_plugins/PointCloud2
+      Name: "GT (semántica)"
+      Enabled: false
+      Topic:
+        Value: /gt_cloud
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+      Size (Pixels): 3
+      Size (m): 0.05
+      Style: Points
+      Use Fixed Frame: true
+      Use rainbow: false
+      Color Transformer: RGB8
+
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: map
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/FocusCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 50
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Name: Current View
+      Pitch: 0.5
+      Yaw: 3.14
+      Target Frame: map

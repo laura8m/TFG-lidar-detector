@@ -1,0 +1,37 @@
+# --- Rutas locales (cada usuario copia data_paths.yaml.example -> data_paths.yaml) ---
+config/data_paths.yaml
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- Compilación C++ (pybind) ---
+cpp/build/
+*.so
+*.o
+
+# --- Datasets (demasiado grandes para Git; descargar de la fuente oficial) ---
+data_odometry_velodyne/
+data_odometry_labels/
+data_curb_mapped_labels/
+3d_curb_labels/
+goose_sample/
+goose_dataset/
+goose_3d_val/
+*.bin
+*.zip
+
+# --- Salidas y figuras generadas ---
+*.pdf
+resultados_finales/
+*.log
+# Volcados de resultados que generan algunos tests al ejecutarse
+RESULTADOS_*.txt
+
+# --- Editor / SO ---
+.vscode/
+.idea/
+.DS_Store

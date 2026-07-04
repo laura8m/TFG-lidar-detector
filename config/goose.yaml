@@ -1,0 +1,16 @@
+# Perfil: Velodyne Alpha Prime VLS-128 + GOOSE dataset
+# Sobreescribe default.yaml con parámetros específicos del sensor y dataset
+
+# Sensor
+sensor_height: 2.089
+min_range: 2.7
+max_range: 80.0
+n_rings: 128
+fov_up_deg: 15.0
+fov_down_deg: -25.0
+
+# Curb Detection — parámetros para el VLS-128 (entorno off-road).
+# Se mantiene el mismo ángulo de normal que en KITTI para reforzar la
+# portabilidad cross-sensor sin reajuste manual.
+curb_max_range: 50.0          # alcance máximo de detección de bordillos (m) para el VLS-128.
+curb_normal_angle_max: 65.0   # ángulo máximo de la normal (común con KITTI).

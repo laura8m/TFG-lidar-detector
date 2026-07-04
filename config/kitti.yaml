@@ -1,0 +1,16 @@
+# Perfil: Velodyne HDL-64E + SemanticKITTI
+# Sobreescribe default.yaml con parámetros específicos del sensor y dataset
+
+# Sensor
+sensor_height: 1.73
+min_range: 2.7
+max_range: 80.0
+n_rings: 64
+fov_up_deg: 2.0
+fov_down_deg: -24.33
+
+# Curb Detection — parámetros ajustados por grid search sobre SemanticKITTI train.
+curb_max_range: 30.0          # alcance máximo de detección de bordillos (m); más allá
+                              # la separación entre anillos hace colapsar la precisión.
+curb_normal_angle_max: 65.0   # ángulo máximo de la normal; valores menores eran
+                              # demasiado restrictivos y perdían bordillos oblicuos.
